@@ -415,7 +415,7 @@ export default function ImageLightbox({
       </div>
 
       {many && (
-        <div className="flex shrink-0 justify-center gap-2 overflow-x-auto px-4 pt-4">
+        <div className="flex shrink-0 justify-center-safe gap-2 overflow-x-auto px-4 pt-4">
           {media.map((item, position) => (
             <button
               key={item.src}

@@ -1,6 +1,7 @@
 import AnnouncementBar from "@/components/AnnouncementBar";
 import BestSellers from "@/components/BestSellers";
 import Categories, { getStorefrontCategories } from "@/components/Categories";
+import CustomerPhotos from "@/components/CustomerPhotos";
 import FacebookSection from "@/components/FacebookSection";
 import Hero from "@/components/Hero";
 import LifeWearStory from "@/components/LifeWearStory";
@@ -73,13 +74,26 @@ export default async function Home() {
         )}
       />
 
-      {/* 4. In Thiết Kế theo yêu cầu */}
+      {/* 4. Bài khách hàng: người thật mặc, ngay sau hàng bán chạy */}
+      {content.customerPhotos.length > 0 && (
+        <CustomerPhotos
+          photos={content.customerPhotos}
+          title={heading(content, "customer_photos.title", "Khách hàng của chúng tôi")}
+          subtitle={heading(
+            content,
+            "customer_photos.subtitle",
+            "Hình ảnh thực tế từ các công ty, lớp học và đội nhóm đã đặt đồng phục.",
+          )}
+        />
+      )}
+
+      {/* 5. In Thiết Kế theo yêu cầu */}
       <PrintOnDemandSection
         blanks={featuredBlanks}
         blanksUnavailable={!printCatalogue}
       />
 
-      {/* 5. Đồng Phục */}
+      {/* 6. Đồng Phục */}
       <UniformSection />
 
       {/* Từ phần TRIẾT LÝ LIFEWEAR trở xuống giữ nguyên */}
